@@ -73,7 +73,7 @@ public class miParteTema2 {
         // Bucle principal: pantalla de inicio (iniciar sesión / salir). Se repite hasta que se elige salir.
         boolean salirApp = false;
         while (!salirApp) {
-            System.out.println("\n========== FERNANGYM ==========");
+            System.out.println("\n");
             System.out.println("1. Iniciar sesión");
             System.out.println("0. Salir");
             System.out.print("Opción: ");
@@ -231,56 +231,56 @@ public class miParteTema2 {
                             if (esSocio) {
                                 switch (opMenu) {
                                     case "1":
-                                        accion = "MIS_CLASES";
+                                        accion = "Mis_Clases";
                                         break;
                                     case "2":
-                                        accion = "CLASES";
+                                        accion = "Clases";
                                         break;
                                     case "3":
-                                        accion = "CARTERA";
+                                        accion = "Cartera";
                                         break;
                                     case "4":
-                                        accion = "AMIGOS";
+                                        accion = "Amigos";
                                         break;
                                     case "5":
-                                        accion = "CONFIG";
+                                        accion = "Config";
                                         break;
                                     case "6":
-                                        accion = "SALIR";
+                                        accion = "Salir";
                                         break;
                                 }
                             } else{
                                 if (esEntrenador) {
                                     switch (opMenu) {
                                         case "1":
-                                            accion = "MIS_CLASES";
+                                            accion = "Mis_Clases";
                                             break;
                                         case "2":
-                                            accion = "CARTERA";
+                                            accion = "Cartera";
                                             break;
                                         case "3":
-                                            accion = "CONFIG";
+                                            accion = "Config";
                                             break;
                                         case "4":
-                                            accion = "SALIR";
+                                            accion = "Salir";
                                             break;
                                     }
                                 } else {
                                     switch (opMenu) {
                                         case "1":
-                                            accion = "PANEL";
+                                            accion = "Panel";
                                             break;
                                         case "2":
-                                            accion = "CLASES";
+                                            accion = "Clases";
                                             break;
                                         case "3":
-                                            accion = "CARTERA";
+                                            accion = "Cartera";
                                             break;
                                         case "4":
-                                            accion = "CONFIG";
+                                            accion = "Config";
                                             break;
                                         case "5":
-                                            accion = "SALIR";
+                                            accion = "Salir";
                                             break;
                                     }
                                 }
@@ -289,11 +289,11 @@ public class miParteTema2 {
                             if (accion.equals("")) {
                                 System.out.println("Opción no válida.");
 
-                            } else if (accion.equals("SALIR")) {
+                            } else if (accion.equals("Salir")) {
                                 // Cerrar sesión: se sale del bucle del menú y se vuelve al login.
                                 cerrarSesion = true;
 
-                            } else if (accion.equals("PANEL")) {
+                            } else if (accion.equals("Panel")) {
                                 // ===================== PANEL DE CONTROL (ADMIN) =====================
                                 // Muestra el estado de entrenador y socios y permite bloquear o desbloquear
                                 // a uno de ellos indicando su ID. Al desbloquear se reinician sus fallos.
@@ -351,14 +351,14 @@ public class miParteTema2 {
                                     }
                                 }
 
-                            } else if (accion.equals("CARTERA")) {
-                                // TODO-B: CARTERA DIGITAL (la comparten los 3 perfiles).
+                            } else if (accion.equals("Cartera")) {
+                                // TODO-B: Cartera DIGITAL (la comparten los 3 perfiles).
                                 // Debe mostrar el saldo (actSaldo) y permitir añadir o retirar saldo
                                 // pidiendo la cantidad por consola, validando que sea un número
                                 // positivo y que no se retire más de lo que hay.
                                 System.out.println("Cartera digital");
 
-                            } else if (accion.equals("AMIGOS")) {
+                            } else if (accion.equals("Amigos")) {
                                 // TODO-B: INVITA A UN AMIGO (solo socios).
                                 // Debe mostrar la cadena de amigos referidos (actAmigos) y permitir añadir
                                 // correos electrónicos, concatenándolos a esa cadena (por ejemplo separados
@@ -366,7 +366,7 @@ public class miParteTema2 {
                                 // no esté repetido. Al cerrar sesión, actAmigos ya se vuelca a u3Amigos / u4Amigos.
                                 System.out.println("Invita a un amigo");
 
-                            } else if (accion.equals("CONFIG")) {
+                            } else if (accion.equals("Config")) {
                                 // ===================== CONFIGURACIÓN =====================
                                 // Cambio de contraseña (pide antes la actual y confirmación de la nueva) y
                                 // cambio de nombre de usuario (no vacío y no repetido con otro usuario).
@@ -438,7 +438,7 @@ public class miParteTema2 {
                                 }
 
                             } else {
-                                // TODO-B: BLOQUE DE CLASES. Se entra aquí cuando accion es "MIS_CLASES" o "CLASES":
+                                // TODO-B: BLOQUE DE CLASES. Se entra aquí cuando accion es "Mis_Clases" o "Clases":
                                 //  - Socio "Mis clases": listado de sus clases (nombre, categoría, fecha) y detalle
                                 //    con cancelación de inscripción (devolución del importe si faltan >= 2 horas).
                                 //  - Socio "Clases": listado de todas (nombre, categoría, fecha, aforo, inscritos)
@@ -451,7 +451,7 @@ public class miParteTema2 {
                                 //  - Inscripción: descontar el precio a actSaldo, 10 % a u1Saldo y 90 % a u2Saldo.
                                 //    No permitirla sin saldo, con clase o tipo completos, si ya está inscrito
                                 //    o si la clase ya ha pasado.
-                                System.out.println("Gestión de clases: pendiente de implementar (compañero B).");
+                                System.out.println("Gestión de clases");
                             }
                         }
 
