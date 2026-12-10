@@ -2,41 +2,15 @@ package ClasePrincipal;
 
 import java.util.Scanner;
 
-// Como puedes ver, use la IA para describir el codigo, la usa para corregor cosas que no conseguia que funcionara, cambia lo que quieras que pienses que sea raro o demasiado maquina
-
-/**
- * FernanGym - Tema 2 -> PARTE DEL COMPAÑERO A (usuarios, acceso y menús).
- *
- *  - Esta parte (hecha): usuarios, login con bloqueo, los 3 menús, panel de control del
- *    administrador, configuración y cerrar sesión.
- *  - Parte del compañero B (ya añadida): variables de las clases, cartera digital,
- *    "Invita a un amigo" y el bloque de clases (listado, detalle, crear, modificar,
- *    eliminar e inscripción).
- *
- *
- * IDENTIFICADORES DE USUARIO (idActual): 1 = administrador, 2 = entrenador, 3 y 4 = socios.
- *
- * VARIABLES COMPARTIDAS entre las dos partes:
- *  - idActual ........ id del usuario con la sesión iniciada.
- *  - esAdmin, esEntrenador, esSocio ... perfil del usuario actual.
- *  - actNombre, actCont, actSaldo, actAmigos ... copia de trabajo del usuario actual
- *    (se vuelca a u1..u4 al cerrar sesión).
- *  - u1Saldo, u2Saldo, u3Saldo, u4Saldo ... saldos de cada usuario. Cuando un socio se inscribe,
- *    el 10 % va a u1Saldo (admin) y el 90 % a u2Saldo (entrenador). OJO: el saldo del usuario
- *    que tiene la sesión iniciada está en actSaldo, no en u?Saldo.
- *  - accion .......... lo que ha elegido el usuario en el menú: "Mis_Clases", "Clases", "Cartera"
- *    y "Amigos" son las que gestiona la parte B.
- */
 public class Main {
 
     public static void main(String[] args) {
         Scanner s = new Scanner(System.in);
 
 
-        // ===================== USUARIOS =====================
-        // Datos de los usuarios creados directamente en el código: nombre, contraseña y saldo.
-        // Entrenador y socios tienen además "Bloq" (cuenta bloqueada) y "Fallos" (contraseñas
-        // incorrectas seguidas). Los socios guardan también su cadena de amigos referidos.
+        // Usuarios
+        // Datos de los usuarios creados directamente en el código: nombre, contraseña y saldo
+        // Entrenador y socios tienen además "Bloq" (cuenta bloqueada) y "Fallos" (contraseñas incorrectas seguidas), los socios guardan también su cadena de amigos referidos
         String u1Nombre = "admin", u1Cont = "admin123";
         double u1Saldo = 0;
 
@@ -46,24 +20,23 @@ public class Main {
         int u2Fallos = 0;
 
         String u3Nombre = "socio1", u3Cont = "socio123", u3Amigos = "";
-        double u3Saldo = 100; // saldo inicial de prueba
+        double u3Saldo = 100;
         boolean u3Bloq = false;
         int u3Fallos = 0;
 
         String u4Nombre = "socio2", u4Cont = "socio456", u4Amigos = "";
-        double u4Saldo = 100; // saldo inicial de prueba
+        double u4Saldo = 100;
         boolean u4Bloq = false;
         int u4Fallos = 0;
 
-        // Usuario con la sesión iniciada. Al entrar se copian aquí sus datos, se trabaja con ellos
-        // y al cerrar sesión se vuelcan de nuevo a u1..u4 (así no hace falta un array de usuarios).
+
         int idActual = 0;
         String actNombre = "", actCont = "", actAmigos = "";
         double actSaldo = 0;
 
 
-        // ===================== DATOS DE LAS CLASES (parte del compañero) =====================
-        // Se guardan los datos de las tres clases sin utilizar arrays ni listas.
+        // Datos de las Clases
+        // Se guardan los datos de las tres clases
         boolean c1Existe = false, c2Existe = false, c3Existe = false;
         String c1Nombre = "", c1Descripcion = "", c1Categoria = "", c1Fecha = "", c1Sala = "";
         String c2Nombre = "", c2Descripcion = "", c2Categoria = "", c2Fecha = "", c2Sala = "";
@@ -84,8 +57,8 @@ public class Main {
         int c1Socio3 = 0, c1Socio4 = 0, c2Socio3 = 0, c2Socio4 = 0, c3Socio3 = 0, c3Socio4 = 0;
         double c1Pago3 = 0, c1Pago4 = 0, c2Pago3 = 0, c2Pago4 = 0, c3Pago3 = 0, c3Pago4 = 0;
 
-        // ===================== PROGRAMA PRINCIPAL =====================
-        // Bucle principal: pantalla de inicio (iniciar sesión / salir). Se repite hasta que se elige salir.
+        // Parte Principal
+        // Bucle principal: pantalla de inicio
         boolean salirApp = false;
         while (!salirApp) {
             System.out.println("\n");
@@ -98,9 +71,6 @@ public class Main {
                 salirApp = true;
 
             } else if (opLogin.equals("1")) {
-                // ---------- LOGIN ----------
-                // Se pide usuario y contraseña. Primero se busca el id del usuario por su nombre; si no
-                // existe se da un mensaje genérico.
                 System.out.print("Usuario: ");
                 String usuarioIntro = s.nextLine();
                 System.out.print("Contraseña: ");
@@ -149,8 +119,6 @@ public class Main {
                         System.out.println("Tu cuenta está bloqueada, contacta con el administrador para que la desbloquee");
 
                     } else if (contIntro.equals(contReal)) {
-                        // Contraseña correcta: se reinician los fallos y se cargan los datos del usuario
-                        // en las variables act... Se calculan también los booleanos de perfil.
                         idActual = idLogin;
                         if (idActual == 1) {
                             actNombre = u1Nombre;
@@ -208,10 +176,6 @@ public class Main {
 
                         System.out.println("\nBienvenido, " + actNombre + " (" + rolNombre + ")");
 
-                        // ---------- SESIÓN ----------
-                        // Bucle del menú del usuario. Se muestra el menú de su perfil, se traduce la opción
-                        // numérica a una "accion" (así el resto del código no depende de la numeración)
-                        // y se ejecuta la acción hasta que elige "Cerrar sesión".
                         boolean cerrarSesion = false;
                         while (!cerrarSesion) {
                             System.out.println("\n----- Menú " + rolNombre + " -----");
@@ -241,8 +205,6 @@ public class Main {
                             System.out.print("Opción: ");
                             String opMenu = s.nextLine();
 
-                            // Se traduce la opción numérica a una acción según el perfil (cada perfil
-                            // tiene un menú distinto): socio, entrenador o administrador.
                             if (esSocio) {
                                 switch (opMenu) {
                                     case "1":
@@ -305,13 +267,9 @@ public class Main {
                                 System.out.println("No existe esta opción");
 
                             } else if (accion.equals("Salir")) {
-                                // Cerrar sesión: se sale del bucle del menú y se vuelve al login.
                                 cerrarSesion = true;
 
                             } else if (accion.equals("Panel")) {
-                                // ===================== PANEL DE CONTROL (ADMIN) =====================
-                                // Muestra el estado de entrenador y socios y permite bloquear o desbloquear
-                                // a uno de ellos indicando su ID. Al desbloquear se reinician sus fallos.
                                 boolean volverPanel = false;
                                 while (!volverPanel) {
                                     System.out.println("\n--- Panel de control ---");
@@ -367,7 +325,7 @@ public class Main {
                                 }
 
                             } else if (accion.equals("Cartera")) {
-                                // ===================== CARTERA DIGITAL =====================
+                                // Cartera
                                 System.out.println("Tu saldo actual es de: " + actSaldo + " euros");
                                 System.out.println("1. Añadir saldo");
                                 System.out.println("2. Retirar saldo");
@@ -397,7 +355,7 @@ public class Main {
 
 
                             } else if (accion.equals("Amigos")) {
-                                // ===================== INVITA A UN AMIGO =====================
+                                // Invitar un Amigo
                                 System.out.println("Tenemos estos correos: " + actAmigos);
                                 System.out.print("Escribe el correo que quieres añadir (0 para volver): ");
                                 String correoNuevo = s.nextLine().trim();
@@ -428,9 +386,7 @@ public class Main {
 
 
                             } else if (accion.equals("Config")) {
-                                // ===================== CONFIGURACIÓN =====================
-                                // Cambio de contraseña (pide antes la actual y confirmación de la nueva) y
-                                // cambio de nombre de usuario (no vacío y no repetido con otro usuario).
+                                // Configuracion
                                 boolean volverConfig = false;
                                 while (!volverConfig) {
                                     System.out.println("\n--- Configuración ---");
@@ -499,7 +455,7 @@ public class Main {
                                 }
 
                             } else {
-                                // ===================== BLOQUE DE CLASES =====================
+                                // Clases
                                 if (accion.equals("Mis_Clases") && esEntrenador) {
                                     System.out.println("Mis Clases");
                                     if (c1Existe && c1Creador == idActual) {
@@ -757,7 +713,6 @@ public class Main {
                                         }
                                     }
                                 } else {
-                                    // Listado general de clases (socios y administrador).
                                     System.out.println("Clases disponibles");
                                     if (c1Existe) {
                                         System.out.println("1. " + c1Nombre + " | " + c1Categoria + " | " + c1Fecha + " | Aforo " + c1Aforo + " | Inscritos " + c1Inscritos);
@@ -1123,7 +1078,7 @@ public class Main {
                             }
                         }
 
-                        // ---------- FIN DE SESIÓN: se guardan los datos del usuario ----------
+                        // Fin de la Sesion
                         if (idActual == 1) {
                             u1Nombre = actNombre;
                             u1Cont = actCont;
@@ -1150,8 +1105,6 @@ public class Main {
                         idActual = 0;
 
                     } else {
-                        // Contraseña incorrecta: se cuenta un fallo más. A los 3 fallos seguidos se bloquea
-                        // al entrenador o al socio hasta que el administrador lo desbloquee (el admin no se bloquea).
                         if (idLogin == 1) {
                             System.out.println("Usuario o contraseña incorrectos");
                         } else {
